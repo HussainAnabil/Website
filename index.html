@@ -1,11 +1,219 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>My Website — Movie Recommender & Projects</title>
+  <meta name="description" content="Portfolio and project page."/>
+  <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+
+  <style>
+    /* --- Reset / base --- */
+    :root{
+      --bg:#0f1724; --card:#0b1220; --muted:#94a3b8; --accent:#7c3aed; --glass: rgba(255,255,255,0.04);
+      --max-w:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      background:linear-gradient(180deg,#071022 0%, #07152a 100%);
+      color:#e6eef8; -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+    a{color:var(--accent); text-decoration:none}
+    img{max-width:100%;display:block}
+
+    /* --- Layout --- */
+    .container{max-width:var(--max-w);margin:0 auto;padding:28px;}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 0;}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{
+      width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#06b6d4);
+      display:flex;align-items:center;justify-content:center;font-weight:700;color:white;font-size:18px;box-shadow:0 6px 18px rgba(0,0,0,0.6)
+    }
+    nav{display:flex;gap:12px;align-items:center}
+    .btn{background:var(--glass);border:1px solid rgba(255,255,255,0.04);padding:8px 12px;border-radius:8px;color:var(--muted);cursor:pointer}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),#06b6d4);color:white;border:none}
+
+    /* --- Hero --- */
+    .hero{display:grid;grid-template-columns:1fr 420px;padding:44px 0;gap:28px;align-items:center}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:22px;border-radius:14px;border:1px solid rgba(255,255,255,0.03)}
+    h1{margin:0;font-size:clamp(28px,4vw,44px);line-height:1.03}
+    p.lead{color:var(--muted);margin-top:12px}
+
+    /* --- Projects grid --- */
+    .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:18px}
+    .project{padding:14px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.015), transparent);border:1px solid rgba(255,255,255,0.03)}
+    .project h4{margin:0 0 8px 0}
+    .meta{color:var(--muted);font-size:13px}
+
+    /* --- Contact --- */
+    .contact-grid{display:grid;grid-template-columns:1fr 360px;gap:18px;margin-top:18px}
+    label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+    input,textarea,select{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    textarea{min-height:120px;resize:vertical}
+
+    /* --- Footer --- */
+    footer{margin-top:36px;padding:18px 0;color:var(--muted);font-size:14px;text-align:center}
+
+    /* --- Responsive --- */
+    @media (max-width:920px){
+      .hero{grid-template-columns:1fr; padding-bottom:10px}
+      .contact-grid{grid-template-columns:1fr}
+      nav{display:none}
+    }
+
+    /* --- small helpers --- */
+    .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .chip{background:rgba(255,255,255,0.03);padding:6px 8px;border-radius:999px;font-size:13px;color:var(--muted)}
+    .muted{color:var(--muted)}
+    .inline{display:inline-block}
+  </style>
 </head>
 <body>
-    
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">MA</div>
+        <div>
+          <div style="font-weight:700">MD Al Hossain Anabil</div>
+          <div class="muted" style="font-size:13px">Developer • Data • Recommender</div>
+        </div>
+      </div>
+
+      <nav>
+        <a class="btn" href="#about">About</a>
+        <a class="btn" href="#projects">Projects</a>
+        <a class="btn" href="#contact">Contact</a>
+        <a class="btn btn-primary" href="https://github.com/HussainAnabil" target="_blank">GitHub</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <div class="card">
+          <h1>Build better movie recommendations — simple, fast, explainable</h1>
+          <p class="lead">I create small, practical ML & Python projects that are easy to run and extend. This repo contains a movie recommender app with preprocessing, models, and visualizations.</p>
+
+          <div class="chips">
+            <div class="chip">Python</div>
+            <div class="chip">Pandas</div>
+            <div class="chip">Flask</div>
+            <div class="chip">Git</div>
+            <div class="chip">Docker (optional)</div>
+          </div>
+
+          <div style="margin-top:16px">
+            <a class="btn" href="#projects">See projects</a>
+            <a class="btn btn-primary" href="https://github.com/HussainAnabil/movie" target="_blank" style="margin-left:8px">Open Repo</a>
+          </div>
+        </div>
+
+        <!-- About -->
+        <div class="card" id="about" style="margin-top:16px">
+          <h3>About this project</h3>
+          <p class="muted">This project demonstrates a movie recommendation pipeline: data cleaning, user-item matrix, ranking model, and simple UI. Large generated files (CSV, models) are kept out of GitHub or stored with Git LFS.</p>
+        </div>
+      </div>
+
+      <!-- Right column: quick links / preview -->
+      <aside>
+        <div class="card">
+          <h3 style="margin-top:0">Quick preview</h3>
+          <img src="https://via.placeholder.com/380x200.png?text=App+Preview" alt="preview">
+          <div style="margin-top:10px">
+            <div class="meta">Local run:</div>
+            <div class="muted" style="font-size:13px">python movie_recommender_app.py</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h4 style="margin:0">Contact</h4>
+          <div class="muted" style="font-size:13px;margin-top:6px">Questions? Collab? Email me.</div>
+          <div style="margin-top:10px">
+            <a class="btn" href="mailto:your.email@example.com">Email</a>
+            <a class="btn" style="margin-left:8px" href="#contact">Message</a>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" style="margin-top:22px">
+      <h2 style="margin:0 0 8px 0">Projects</h2>
+      <div class="projects">
+        <article class="project card">
+          <h4>Movie Recommender</h4>
+          <div class="meta">Python • Pandas • Flask</div>
+          <p class="muted" style="margin-top:8px">A recommender that supports exact-match and top-rated suggestions, with visualization outputs (kept out of GitHub).</p>
+          <div style="margin-top:10px">
+            <a class="btn" href="https://github.com/HussainAnabil/movie" target="_blank">Repository</a>
+          </div>
+        </article>
+
+        <article class="project card">
+          <h4>Website</h4>
+          <div class="meta">HTML • CSS • GitHub Pages</div>
+          <p class="muted" style="margin-top:8px">This site — hosted using GitHub Pages. Simple, static, fast to deploy.</p>
+        </article>
+
+        <article class="project card">
+          <h4>Data Tools</h4>
+          <div class="meta">Scripts • ETL</div>
+          <p class="muted" style="margin-top:8px">Utility scripts to clean and merge movie datasets, generate user-item matrices, and export plots.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" style="margin-top:22px">
+      <h2 style="margin:0 0 8px 0">Contact</h2>
+
+      <div class="contact-grid">
+        <div class="card">
+          <form action="mailto:your.email@example.com" method="post" enctype="text/plain">
+            <label for="name">Your name</label>
+            <input id="name" name="name" placeholder="Your name">
+
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com">
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Write a short message..."></textarea>
+
+            <div style="margin-top:10px">
+              <button class="btn btn-primary" type="submit">Send</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0">Get in touch</h3>
+          <p class="muted">Prefer GitHub? Open an issue or a discussion on the repo.</p>
+          <div style="margin-top:12px">
+            <div class="meta">Username</div>
+            <div class="muted">@HussainAnabil</div>
+            <div style="margin-top:10px">
+              <a class="btn" href="https://github.com/HussainAnabil" target="_blank">GitHub</a>
+              <a class="btn" style="margin-left:8px" href="https://linkedin.com" target="_blank">LinkedIn</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> MD Al Hossain Anabil · Built with HTML & CSS · <span class="muted">Host via GitHub Pages</span>
+    </footer>
+  </div>
+
+  <script>
+    // small helpers
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
